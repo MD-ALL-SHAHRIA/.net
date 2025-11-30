@@ -1,0 +1,45 @@
+﻿@model List<CustomValidation.Models.Student>
+
+<h2>Student List</h2>
+
+@if (TempData["msg"] != null)
+{
+   <p style="color:green">@TempData["msg"]</p>
+}
+
+
+<form action="/student/search">
+    <input type="text" name="Id" placeholder="Search" class="form-control" />
+    <input type="submit" value="Search" class="btn btn-primary" />
+</form>
+
+
+<p><a href="/Student/Create">Add new Student</a></p>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Name</th>
+        <th>ID</th>
+        <th>Cgpa</th>
+        <th>DOB</th>
+        <th>Email</th>
+    </tr>
+
+    @foreach (var student in Model)
+    {
+        <tr>
+            <td>@student.Name</td>
+            <td>@student.Id</td>
+            <td>@student.Cgpa</td>
+            <td>@student.DOB.ToShortDateString()</td>
+            <td>@student.Email</td>
+        </tr>
+    }
+
+
+
+
+
+
+</table>

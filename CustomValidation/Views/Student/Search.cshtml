@@ -1,0 +1,35 @@
+﻿@model List<CustomValidation.Models.Student>
+
+<h2>Search Result</h2>
+
+@if (Model.Count == 0)
+{
+    <p style="color:red">No student found!</p>
+}
+else
+{
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Name</th>
+            <th>ID</th>
+            <th>Cgpa</th>
+            <th>DOB</th>
+            <th>Email</th>
+        </tr>
+
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Name</td>
+                <td>@student.Id</td>
+                <td>@student.Cgpa</td>
+                <td>@student.DOB.ToShortDateString()</td>
+                <td>@student.Email</td>
+            </tr>
+        }
+
+    </table>
+}
+
+<p><a href="/Student/Index">Back to List</a></p>

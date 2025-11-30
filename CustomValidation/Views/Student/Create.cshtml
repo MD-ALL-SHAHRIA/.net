@@ -1,0 +1,35 @@
+﻿@model CustomValidation.Models.Student
+
+<h2>Create Student</h2>
+
+
+
+<form method="post">
+    <label>Name:</label>
+    <input type="text" name="Name" value="@Model.Name" class="form-control"/>
+    <span style="color:red">@Html.ValidationMessage("Name")</span>
+    <br />
+
+    <label>Id:</label>
+    <input type="text" name="Id" value="@Model.Id" class="form-control"/>
+    <span style="color:red">@Html.ValidationMessage("Id")</span>
+    <br />
+
+    <label>Cgpa:</label>
+    <input type="text" name="Cgpa" value="@Model.Cgpa" class="form-control" />
+    <span style="color:red">@Html.ValidationMessage("Cgpa")</span>
+    <br />
+
+    <label>DOB:</label>
+    <input type="date" name="DOB"
+           value="@(Model.DOB.Year > 1 ? Model.DOB.ToString("yyyy-MM-dd") : "")" class="form-control" />
+    <span style="color:red">@Html.ValidationMessage("DOB")</span>
+    <br />
+
+    <label>Email:</label>
+    <input type="text" name="Email" value="@Model.Email" class="form-control" />
+    <span style="color:red">@Html.ValidationMessage("Email")</span>
+    <br />
+
+    <input type="submit" value="Save" class="btn btn-success" />
+</form>
